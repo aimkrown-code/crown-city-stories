@@ -1,0 +1,28 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare output folder
+        run: mkdir -p build
+      - name: Import and validate project
+        run: godot --headless --editor --path . --quit
+      - name: Export Android debug APK
+        run: godot --headless --path . --export-debug "Android" build/CrownCityStories.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Crown-City-Stories-Android
+          path: build/CrownCityStories.apk
+          if-no-files-found: error
+          retention-days: 14
