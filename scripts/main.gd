@@ -141,14 +141,14 @@ func _spawn_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Joueur"
 	player.set_script(PLAYER_SCRIPT)
-	player.position = Vector3(2, 1.2, 3)
+	player.position = Vector3(2, 0.1, 3)
 	add_child(player)
 
 func _spawn_car() -> void:
 	car = CharacterBody3D.new()
 	car.name = "Voiture"
 	car.set_script(CAR_SCRIPT)
-	car.position = Vector3(4, 0.65, -5)
+	car.position = Vector3(4, 0.0, -5)
 	add_child(car)
 
 func _build_hud() -> void:
@@ -209,7 +209,7 @@ func _toggle_vehicle() -> void:
 		status_label.text = "KROWN CITY MADA • En voiture"
 	elif active_car:
 		active_car = false
-		player.global_position = car.global_position + Vector3(2, 0.5, 0)
+		player.global_position = car.global_position + Vector3(2, 0.1, 0)
 		player.velocity = Vector3.ZERO
 		player.visible = true
 		player.set_physics_process(true)
