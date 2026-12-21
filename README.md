@@ -15,7 +15,7 @@ Prototype de jeu 3D Android sous Godot 4.3, en français, pensé pour un fonctio
 - Approcher la voiture puis utiliser « Entrer / Sortir ».
 
 ## Compiler l'APK Android
-Le dépôt contient `.github/workflows/android-apk.yml`. Le workflow installe Godot 4.3, Java 17 et les composants Android, puis exporte un APK de débogage ARM64. L'APK est publié comme artefact GitHub Actions lorsque le workflow aboutit.
+Le workflow `.github/workflows/android-build.yml` installe Godot 4.3, Java 17 et les composants Android, puis exporte et vérifie un APK de débogage ARM64. L'APK est publié comme artefact GitHub Actions lorsque le workflow aboutit.
 
 ## État et limites
 Ce dépôt est un prototype technique, pas encore un jeu complet ni photoréaliste. La carte est une scène procédurale de démonstration, sans données cartographiques Google Maps, sans assets photographiques haute fidélité, sans missions complètes ni contenu final. La compilation automatique et l'installation sur un téléphone doivent encore être validées par un build réussi et un test réel sur appareil.
