@@ -18,11 +18,11 @@ jobs:
       - name: Import and validate project
         run: godot --headless --editor --path . --quit
       - name: Export Android debug APK
-        run: godot --headless --path . --export-debug "Android" build/CrownCityStories.apk
+        run: godot --headless --path . --export-debug "Android" build/Krown_City_Mada.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Crown-City-Stories-Android
+          name: Krown-City-Mada-Android
           path: build/CrownCityStories.apk
           if-no-files-found: error
           retention-days: 14
