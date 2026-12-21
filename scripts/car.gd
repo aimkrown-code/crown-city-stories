@@ -14,7 +14,7 @@ func _ready() -> void:
 	chassis_mesh.size = Vector3(2.0, 0.62, 3.8)
 	chassis.mesh = chassis_mesh
 	chassis.material_override = paint
-	chassis.position.y = 0.72
+	chassis.position.y = 0.66
 	add_child(chassis)
 
 	var glass := StandardMaterial3D.new()
@@ -26,7 +26,7 @@ func _ready() -> void:
 	cabin_mesh.size = Vector3(1.55, 0.68, 1.75)
 	cabin.mesh = cabin_mesh
 	cabin.material_override = glass
-	cabin.position = Vector3(0, 1.32, -0.15)
+	cabin.position = Vector3(0, 1.24, -0.15)
 	add_child(cabin)
 
 	var tire_material := StandardMaterial3D.new()
@@ -40,15 +40,15 @@ func _ready() -> void:
 			wheel_mesh.height = 0.22
 			wheel.mesh = wheel_mesh
 			wheel.material_override = tire_material
-			wheel.position = Vector3(x, 0.42, z)
+			wheel.position = Vector3(x, 0.38, z)
 			wheel.rotation_degrees.z = 90
 			add_child(wheel)
 
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(2.0, 1.35, 3.8)
+	shape.size = Vector3(2.0, 1.3, 3.8)
 	collision.shape = shape
-	collision.position.y = 0.72
+	collision.position.y = 0.66
 	add_child(collision)
 
 	var camera := Camera3D.new()
