@@ -6,32 +6,47 @@ const JUMP_VELOCITY := 5.0
 var gravity := 9.8
 
 func _ready() -> void:
-	var visual := MeshInstance3D.new()
+	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.42
-	capsule.height = 1.8
-	visual.mesh = capsule
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.15, 0.35, 0.85)
-	visual.material_override = material
-	visual.position.y = 0.9
-	add_child(visual)
+	capsule.radius = 0.38
+	capsule.height = 1.75
+	body.mesh = capsule
+	var fabric := StandardMaterial3D.new()
+	fabric.albedo_color = Color(0.12, 0.25, 0.52)
+	fabric.roughness = 0.82
+	body.material_override = fabric
+	body.position.y = 0.88
+	add_child(body)
+
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.22
+	head_mesh.height = 0.44
+	head.mesh = head_mesh
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.62, 0.43, 0.31)
+	head.material_override = skin
+	head.position = Vector3(0, 1.88, 0)
+	add_child(head)
+
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
-	shape.radius = 0.42
+	shape.radius = 0.38
 	shape.height = 1.8
 	collision.shape = shape
 	collision.position.y = 0.9
 	add_child(collision)
+
 	var pivot := Node3D.new()
 	pivot.name = "CameraPivot"
-	pivot.position.y = 1.4
+	pivot.position.y = 1.45
 	add_child(pivot)
 	var camera := Camera3D.new()
 	camera.name = "Camera3D"
-	camera.position = Vector3(0, 2.6, 6.5)
-	camera.rotation_degrees.x = -12
+	camera.position = Vector3(0, 2.5, 6.2)
+	camera.rotation_degrees.x = -14
 	camera.current = true
+	camera.fov = 72
 	pivot.add_child(camera)
 
 func _physics_process(delta: float) -> void:
