@@ -100,7 +100,7 @@ func _build_hud() -> void:
 	status_label = Label.new()
 	status_label.position = Vector2(18, 16)
 	status_label.add_theme_font_size_override("font_size", 22)
-	status_label.text = "CROWN CITY STORIES • À pied"
+	status_label.text = "KROWN CITY MADA • À pied"
 	hud.add_child(status_label)
 	var info := Label.new()
 	info.position = Vector2(18, 48)
@@ -144,7 +144,7 @@ func _toggle_vehicle() -> void:
 		player.set_physics_process(false)
 		car.set_physics_process(true)
 		car.get_node("Camera3D").current = true
-		status_label.text = "CROWN CITY STORIES • En voiture"
+		status_label.text = "KROWN CITY MADA • En voiture"
 	elif active_car:
 		active_car = false
 		player.global_position = car.global_position + Vector3(2, 0.5, 0)
@@ -152,7 +152,7 @@ func _toggle_vehicle() -> void:
 		player.set_physics_process(true)
 		player.get_node("CameraPivot/Camera3D").current = true
 		car.set_physics_process(false)
-		status_label.text = "CROWN CITY STORIES • À pied"
+		status_label.text = "KROWN CITY MADA • À pied"
 
 func _save_game() -> void:
 	var data := {"player_position": [player.position.x, player.position.y, player.position.z], "car_position": [car.position.x, car.position.y, car.position.z]}
